@@ -1,0 +1,114 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Revisado from '../components/Revisado.astro';
+const pasos = [
+  { name: 'Anota tu día normal', text: 'Antes de ver cualquier sistema, escribe cuántas ventas haces en tu hora de más trabajo, qué formas de pago recibes y quién cobra. Esa hoja es tu vara para medir.' },
+  { name: 'Elige dos o tres candidatos', text: 'Quédate solo con los que cumplen las casillas obligatorias de tu negocio. Si uno no tiene corte de caja por forma de pago, descártalo aunque sea bonito.' },
+  { name: 'Carga tus productos reales', text: 'Pide la prueba y sube por lo menos tus veinte productos más vendidos, con sus precios. Así ves cuánto tardas en dar de alta y en encontrar un producto.' },
+  { name: 'Cobra en paralelo un día', text: 'Durante un día normal, registra las ventas en el sistema de prueba además de tu forma actual. Mide si la fila se hace más lenta.' },
+  { name: 'Haz un corte de caja', text: 'Al cerrar, compara el corte del sistema con el dinero contado y con lo que dice la terminal de tarjeta. Si no cuadra, pregunta por qué antes de seguir.' },
+  { name: 'Prueba la salida', text: 'Descarga tus ventas y tus productos en un archivo. Si no puedes sacarlos durante la prueba, tampoco será fácil después.' },
+  { name: 'Suma el costo del año', text: 'Llena la tabla de costo total con lo que te cotizaron y compara a los candidatos por el total anual, no por la mensualidad.' },
+];
+const faq = [
+  { q: '¿Necesito una computadora para usar un punto de venta?', a: 'No siempre. Hay sistemas que funcionan en una tableta o en un celular y otros que piden una computadora. Pregunta qué equipo pide cada uno y si puedes usar el que ya tienes.' },
+  { q: '¿El punto de venta y la terminal de tarjeta son lo mismo?', a: 'No. El punto de venta registra la venta; la terminal cobra la tarjeta. Algunos sistemas los juntan y otros no. Lo importante es que el corte de caja te diga cuánto entró por cada forma de pago.' },
+  { q: '¿Qué pasa si se va el internet?', a: 'Depende del sistema. Algunos siguen registrando ventas y las suben cuando vuelve la señal; otros se detienen. Pruébalo durante la prueba: apaga el wifi y trata de vender.' },
+  { q: '¿Un punto de venta me hace la factura?', a: 'Algunos sí y otros se conectan con un software de facturación. Revisa la guía de facturación electrónica para saber qué preguntar.' },
+];
+---
+<Guia
+  title="Software punto de venta: qué revisar antes de elegir"
+  description="Cómo elegir un software punto de venta para un negocio pequeño: corte de caja, formas de pago, sin internet, permisos y costo total. Con lista de revisado."
+  path="/software-punto-de-venta/"
+  folio="0041"
+  tarea="Cobrar"
+  h1="Cómo elegir un software punto de venta para tu negocio"
+  pasosTitulo="Cómo probar un punto de venta en una semana"
+  pasos={pasos}
+  faq={faq}
+>
+  <p slot="lead" class="lead">El punto de venta es el renglón «Cobrar» del libro: el programa donde registras cada venta y que al final del día te dice cuánto entró y por dónde. Aquí tienes qué revisar antes de firmar, ordenado como lo revisaría un contador de confianza.</p>
+
+  <h2>Qué es un software punto de venta</h2>
+  <p>Un software punto de venta registra lo que vendes, cobra o anota el cobro y guarda el historial. Lo usas en el mostrador, en la caja o en la mesa. Su trabajo más importante pasa al cierre: el <b>corte de caja</b>, que es el resumen de lo vendido en el día, separado por forma de pago.</p>
+  <p>No es lo mismo que una terminal de tarjeta, que solo cobra. Tampoco es, por sí solo, un software de facturación ni de inventario, aunque muchos sistemas traen esas funciones incluidas o se conectan con otros programas. Por eso conviene separar las tareas antes de comparar: si mezclas todo en una sola lista, terminas eligiendo por la función más vistosa y no por la que usas cien veces al día.</p>
+
+  <h2>Las piezas de un punto de venta</h2>
+  <p>Cuando te muestren un sistema, pide que te digan cuáles de estas piezas incluye y cuáles se pagan aparte.</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Pieza</th><th>Para qué sirve</th><th>Qué preguntar</th></tr></thead>
+    <tbody>
+      <tr><td>Programa</td><td>Registrar ventas, productos, precios y cortes.</td><td>¿Funciona en el equipo que ya tengo? ¿Cuántos usuarios incluye?</td></tr>
+      <tr><td>Equipo</td><td>Pantalla, impresora de tickets, cajón de dinero, lector de códigos.</td><td>¿Puedo usar un equipo que ya tengo o tengo que comprar el suyo?</td></tr>
+      <tr><td>Cobro con tarjeta</td><td>Cobrar con tarjeta de débito o crédito.</td><td>¿Con qué terminales se conecta? ¿Quién cobra la comisión por cada venta?</td></tr>
+      <tr><td>Reportes</td><td>Ver ventas por día, producto, persona y forma de pago.</td><td>¿Puedo descargar los reportes en un archivo?</td></tr>
+      <tr><td>Soporte</td><td>Ayuda cuando algo falla.</td><td>¿En qué horario contestan? ¿Por qué medio? ¿Tiene costo?</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Qué revisar antes de firmar</h2>
+  <p>Marca cada casilla cuando tengas la respuesta por escrito o la hayas visto funcionar en la prueba. Si una casilla se queda vacía, no es un «no»: es una pregunta pendiente.</p>
+  <Revisado items={[
+    { t: 'Corte de caja por forma de pago.', d: 'Efectivo, tarjeta, transferencia y cualquier otra que uses, por separado.' },
+    { t: 'Vende sin internet.', d: 'Que puedas seguir cobrando si se cae la señal y que las ventas se suban solas después.' },
+    { t: 'Usuarios y permisos.', d: 'Cada persona con su clave; solo quien tú digas puede hacer descuentos, cancelar ventas o abrir el cajón.' },
+    { t: 'Tickets.', d: 'Impreso, por correo o por mensaje, con los datos que pide la ley de tu país (pregúntale a tu contador cuáles son).' },
+    { t: 'Búsqueda rápida de productos.', d: 'Por nombre, por código o por botones en pantalla; mide cuántos toques lleva vender tu producto más común.' },
+    { t: 'Devoluciones y cancelaciones.', d: 'Que queden registradas, con motivo y con el nombre de quien las hizo.' },
+    { t: 'Salida de tus datos.', d: 'Que puedas descargar productos, ventas y clientes en un archivo común.' },
+    { t: 'Costo total al año.', d: 'Mensualidad, equipo, comisiones, usuarios extra, instalación y soporte.' },
+  ]} />
+
+  <h2>Qué cambia según tu negocio</h2>
+  <p>Las casillas de arriba sirven para cualquier negocio. Estas dependen de lo que vendes:</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Negocio</th><th>Lo que más pesa</th><th>Pregunta clave</th></tr></thead>
+    <tbody>
+      <tr><td>Tienda o comercio</td><td>Muchos productos, códigos de barras, variantes de talla o presentación.</td><td>¿Cuánto tardo en dar de alta cien productos?</td></tr>
+      <tr><td>Restaurante o cafetería</td><td>Mesas, comandas a cocina, cuentas divididas, propinas.</td><td>¿Cómo divido una cuenta entre cuatro personas?</td></tr>
+      <tr><td>Servicio con cita</td><td>Anticipos, servicios en lugar de productos, agenda.</td><td>¿Puedo cobrar el anticipo hoy y el resto el día de la cita?</td></tr>
+      <tr><td>Puesto o venta ambulante</td><td>Celular, poca señal, cobro rápido.</td><td>¿Funciona en mi celular y sin internet?</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Cómo calcular el costo total</h2>
+  <p>La mensualidad es solo una parte. Para comparar dos sistemas, llena esta tabla con lo que te coticen y suma el año completo. Los números de abajo son un ejemplo para mostrar la cuenta: no son precios de ningún sistema ni de ningún país.</p>
+  <p class="nota-ej">Ejemplo, en tu moneda:</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Concepto</th><th>Cuenta</th><th>Al año</th></tr></thead>
+    <tbody>
+      <tr><td>Mensualidad</td><td>300 × 12</td><td>3,600</td></tr>
+      <tr><td>Usuario extra</td><td>50 × 2 usuarios × 12</td><td>1,200</td></tr>
+      <tr><td>Equipo (una vez)</td><td>2,500</td><td>2,500</td></tr>
+      <tr><td>Instalación (una vez)</td><td>500</td><td>500</td></tr>
+      <tr><td><b>Total del primer año</b></td><td>suma</td><td><b>7,800</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>Aparte va la comisión por cobro con tarjeta, que depende de cuánto vendas así. Para estimarla, multiplica tus ventas con tarjeta del mes por la comisión que te cotizaron. Si dos sistemas tienen mensualidades parecidas, esa comisión puede ser lo que decida.</p>
+
+  <h2>Preguntas para la demostración</h2>
+  <p>Lleva estas preguntas impresas. Si el vendedor no sabe responder alguna, pide que te la conteste por escrito.</p>
+  <ul>
+    <li>¿Qué pasa con mis ventas si dejo de pagar? ¿Las puedo descargar antes?</li>
+    <li>¿Hay un plazo forzoso o puedo cancelar cuando quiera?</li>
+    <li>¿Cuánto cuesta agregar otra caja u otra sucursal?</li>
+    <li>¿Las actualizaciones tienen costo?</li>
+    <li>¿Quién me ayuda a cargar mis productos al principio?</li>
+    <li>¿Se conecta con mi software de facturación o de inventario, si ya tengo uno?</li>
+  </ul>
+
+  <h2>Errores comunes al elegir</h2>
+  <ul>
+    <li><b>Elegir por la pantalla más bonita.</b> Lo que importa es cuántos toques lleva cobrar tu producto más vendido en la hora de más gente.</li>
+    <li><b>No probar el corte de caja.</b> Es lo que vas a usar todos los días al cerrar. Si no cuadra en la prueba, no va a cuadrar después.</li>
+    <li><b>Compartir una sola clave.</b> Si todos entran con la misma, no sabrás quién hizo un descuento o canceló una venta.</li>
+    <li><b>Olvidar la salida.</b> Si no puedes llevarte tus datos, cambiarte después te costará volver a capturarlo todo.</li>
+    <li><b>Comprar equipo antes de elegir el programa.</b> Primero el programa; después el equipo que ese programa acepta.</li>
+  </ul>
+
+  <Fragment slot="despues">
+    <h2>Cómo se conecta con las otras tareas</h2>
+    <p>El punto de venta es la puerta por donde entran los datos. Si facturas, revisa que tu sistema genere la factura desde el ticket o se conecte con tu <a href="/software-de-facturacion-electronica/">software de facturación electrónica</a>. Si manejas mercancía, que cada venta descuente tu <a href="/software-de-inventario/">software de inventario</a>. Y si quieres que el cliente que acabas de cobrar regrese, ese es otro renglón: el de <a href="/software-de-fidelizacion/">software de fidelización</a>.</p>
+  </Fragment>
+</Guia>

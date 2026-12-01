@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import Transicion from '../components/Transicion.astro';
+import { GUIAS } from '../data/site';
+const tareas = [
+  { k: 'cobrar', n: 'Cobrar' },
+  { k: 'facturar', n: 'Facturar' },
+  { k: 'inventario', n: 'Inventario' },
+  { k: 'reservas', n: 'Reservas' },
+  { k: 'fidelizar', n: 'Fidelizar' },
+];
+const tipos = [
+  { k: 'tienda', n: 'Tienda o comercio' },
+  { k: 'comida', n: 'Restaurante, cafetería o comida' },
+  { k: 'citas', n: 'Servicio con cita' },
+  { k: 'otro', n: 'Otro' },
+];
+const equipos = [
+  { k: 'solo', n: 'Solo yo' },
+  { k: 'pocos', n: '2 a 5 personas' },
+  { k: 'muchos', n: 'Más de 5 o varias sucursales' },
+];
+---
+<Base
+  title="Software para pequeños negocios, por tarea | Caja Abierta"
+  description="Elige software para tu pequeño negocio por tarea: cobrar, facturar, inventario, reservas y fidelizar. Arma tu lista de qué revisar antes de firmar."
+  path="/"
+  sticky
+>
+  <section class="hero">
+    <p class="folio" aria-hidden="true">Folio 0040</p>
+    <div class="hero-in">
+      <div>
+        <h1>Software para pequeños negocios: elige por tarea, no por moda</h1>
+        <p>Antes de pagar un sistema, anota qué tienes que resolver: cobrar, facturar, llevar inventario, tomar reservas o que tus clientes vuelvan. Este libro te dice qué revisar en cada renglón, sin precios de terceros y sin vender ninguna marca de software.</p>
+        <a class="btn lleno" href="#libro">Abrir el libro</a>
+      </div>
+      <div class="mini-led">
+        <table>
+          <thead><tr><th>Tarea</th><th>Qué revisar primero</th><th aria-label="Revisado">✓</th></tr></thead>
+          <tbody>
+            <tr><td><a href="/software-punto-de-venta/">Cobrar</a></td><td>Corte de caja diario</td><td></td></tr>
+            <tr><td><a href="/software-de-facturacion-electronica/">Facturar</a></td><td>Validez ante tu autoridad tributaria</td><td></td></tr>
+            <tr><td><a href="/software-de-inventario/">Inventario</a></td><td>Alertas de mínimo</td><td></td></tr>
+            <tr><td><a href="/software-de-reservas/">Reservas</a></td><td>Recordatorio al cliente</td><td></td></tr>
+            <tr class="hl"><td><a href="/software-de-fidelizacion/">Fidelizar</a></td><td>Tarjeta en el celular</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool" id="libro" aria-labelledby="libro-h">
+    <h2 id="libro-h">El libro de elección</h2>
+    <p>Marca tu tipo de negocio, cuántas personas lo operan y qué tareas quieres resolver. Te armamos la hoja con lo que conviene revisar en cada una antes de firmar. Corre en tu navegador: no guardamos nada.</p>
+    <form id="fl" novalidate>
+      <fieldset>
+        <legend>Tu negocio</legend>
+        <div class="ops">{tipos.map((t, i) => <label class="op"><input type="radio" name="tipo" value={t.k} checked={i === 0}><span>{t.n}</span></label>)}</div>
+      </fieldset>
+      <fieldset>
+        <legend>Quién lo opera</legend>
+        <div class="ops">{equipos.map((t, i) => <label class="op"><input type="radio" name="eq" value={t.k} checked={i === 1}><span>{t.n}</span></label>)}</div>
+      </fieldset>
+      <fieldset>
+        <legend>Tareas que quieres resolver</legend>
+        <div class="ops">{tareas.map((t) => <label class="op"><input type="checkbox" name="t" value={t.k} checked><span>{t.n}</span></label>)}</div>
+      </fieldset>
+      <button type="submit" class="btn lleno">Abrir el libro</button>
+    </form>
+    <div class="libro" id="res" hidden aria-live="polite">
+      <p class="folio" id="r-folio"></p>
+      <p class="libro-t" id="r-t"></p>
+      <table class="led">
+        <thead><tr><th scope="col">Qué revisar</th><th scope="col" class="ck">Revisado</th></tr></thead>
+        <tbody id="r-body"></tbody>
+      </table>
+      <p class="cuenta" id="r-cuenta"></p>
+      <div class="libro-acc no-print">
+        <button type="button" class="btn mini" id="r-print">Imprimir la hoja</button>
+        <button type="button" class="btn mini" id="r-copy">Copiar como lista</button>
+      </div>
+    </div>
+  </section>
+
+  <Transicion campaign="libro-de-eleccion" titulo="El renglón «Fidelizar», resuelto en el celular de tu cliente" id="transicion" oculto>
+    <p slot="dato" class="dato" id="t-dato"></p>
+  </Transicion>
+
+  <div class="sep" role="presentation"></div>
+
+  <article class="prosa">
+    <h2>Por qué elegir software por tarea</h2>
+    <p>La mayoría de los dueños de un negocio pequeño no busca «un software»: busca dejar de cuadrar la caja a mano, dejar de perder ventas por falta de producto o dejar de anotar citas en una libreta. Cada uno de esos problemas es una tarea, y cada tarea tiene sus propias preguntas.</p>
+    <p>Cuando eliges por moda, el riesgo es pagar por funciones que no vas a usar y quedarte sin la que sí necesitabas. Cuando eliges por tarea, comparas lo que importa: ¿hace bien lo que tengo que hacer cada día?</p>
+    <p>Hay sistemas que cubren varias tareas en uno y hay herramientas que hacen una sola cosa. Ninguno de los dos caminos es mejor en general. Lo que conviene es que, para cada tarea que marcaste, puedas marcar las casillas de «revisado» antes de firmar.</p>
+
+    <h2>Las cinco tareas del libro</h2>
+    <ul class="indice">
+      {GUIAS.map((g) => <li><span class="fol">Folio {g.folio}</span><a href={g.href}>{g.t}</a><span class="d">{g.d}</span></li>)}
+    </ul>
+
+    <h2>Tres reglas antes de firmar cualquier software</h2>
+    <ol>
+      <li><b>Pruébalo con tus datos y en tu mostrador.</b> Una demostración con datos de ejemplo no te dice cómo se comporta en tu hora de más trabajo. Pide una prueba y úsala en un día normal.</li>
+      <li><b>Pregunta cómo te vas.</b> Antes de entrar, averigua cómo descargas tus clientes, tus productos y tus ventas si un día te cambias. Si la respuesta no es clara, anótalo como riesgo.</li>
+      <li><b>Suma el costo completo.</b> Además de la mensualidad, pregunta por equipos, comisiones, usuarios extra, sucursales extra, instalación y soporte. Compara el total al año, en tu moneda.</li>
+    </ol>
+    <p>Si quieres empezar por lo que más se usa, abre la guía de <a href="/software-punto-de-venta/">software punto de venta</a>. Si ya cobras bien y tu problema es que el cliente no regresa, ve directo a <a href="/software-de-fidelizacion/">software de fidelización</a>.</p>
+  </article>
+
+  <Almendro campaign="home" />
+</Base>
+
+<script>
+type It = string;
+const T: Record<string, { n: string; g: string; b: It[]; tienda?: It[]; comida?: It[]; citas?: It[]; pocos?: It[]; muchos?: It[] }> = {
+  cobrar: { n: 'Cobrar', g: '/software-punto-de-venta/',
+    b: ['Corte de caja diario con el total por forma de pago (efectivo, tarjeta, transferencia).', 'Que siga vendiendo sin internet y suba las ventas cuando vuelva la señal.', 'Qué terminales de tarjeta acepta y quién cobra cada comisión.', 'Ticket impreso, por correo o por mensaje, con los datos que pide tu país.'],
+    tienda: ['Lector de código de barras y búsqueda rápida de productos.'],
+    comida: ['Mesas, comandas a cocina y cuenta dividida.'],
+    citas: ['Cobrar el anticipo y el saldo de la cita en el mismo registro.'],
+    pocos: ['Un usuario y una clave por persona, con permisos para descuentos y cancelaciones.'],
+    muchos: ['Un usuario y una clave por persona, con permisos para descuentos y cancelaciones.', 'Ventas por sucursal y un reporte que las junte.'] },
+  facturar: { n: 'Facturar', g: '/software-de-facturacion-electronica/',
+    b: ['Que la factura electrónica sea válida ante la autoridad tributaria de tu país: pide ver una emitida.', 'Facturar desde el ticket, sin volver a escribir la venta.', 'Notas de crédito y cancelaciones: cuántos pasos lleva cada una.', 'Exportar lo que pide tu contador, en el formato que él usa.', 'Dónde quedan tus facturas y cómo las descargas si te cambias.'],
+    tienda: ['Cómo maneja las ventas al público sin datos del cliente.'],
+    comida: ['Cómo aparece la propina en la factura (confírmalo con tu contador).'],
+    citas: ['Facturar el anticipo y el servicio por separado.'],
+    muchos: ['Varias sucursales o puntos de emisión con un mismo registro tributario.'] },
+  inventario: { n: 'Inventario', g: '/software-de-inventario/',
+    b: ['Que cada venta descuente el inventario sola.', 'Alertas de mínimo por producto.', 'Ajustes de conteo con motivo (merma, error, faltante) y quién los hizo.', 'Entradas de mercancía con su costo, para saber cuánto te cuesta lo que vendes.'],
+    tienda: ['Variantes (talla, color, presentación) sin crear un producto por cada una.'],
+    comida: ['Recetas: que vender un plato descuente sus ingredientes.'],
+    citas: ['Insumos que gastas en cada servicio.'],
+    muchos: ['Existencias por sucursal y traspasos entre ellas.'] },
+  reservas: { n: 'Reservas', g: '/software-de-reservas/',
+    b: ['Que tu cliente agende solo desde un enlace, sin llamarte.', 'Recordatorio automático antes de la cita.', 'Tus reglas para cancelar y reprogramar.', 'La agenda del día a la vista en tu celular.'],
+    tienda: ['Citas de entrega o de recoger pedidos, si las usas.'],
+    comida: ['Mesas y turnos: cuántas personas caben por horario.'],
+    citas: ['Duración distinta por servicio y tiempo libre entre citas.', 'Anticipo para apartar, si lo necesitas.'],
+    pocos: ['Agenda por persona del equipo.'],
+    muchos: ['Agenda por persona del equipo.', 'Agenda por sucursal.'] },
+  fidelizar: { n: 'Fidelizar', g: '/software-de-fidelizacion/',
+    b: ['Que la tarjeta viva en el celular del cliente, sin descargar ninguna app.', 'Sellar con un toque, en caja, sin frenar la fila.', 'Ver quién vuelve y quién dejó de venir.', 'Mandar una notificación cuando quieres que vuelva.', 'Un premio claro: cuántas visitas y qué gana.'],
+    pocos: ['Que cualquiera del equipo pueda sellar sin compartir tu clave.'],
+    muchos: ['Que cualquiera del equipo pueda sellar sin compartir tu clave.', 'Una sola tarjeta que sirva en todas tus sucursales.'] },
+};
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const f = $('#fl') as HTMLFormElement, res = $('#res'), body = $('#r-body'), trans = $('#transicion');
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[c]);
+let lista = '';
+function cuenta() {
+  const all = body.querySelectorAll('input'), on = body.querySelectorAll('input:checked');
+  $('#r-cuenta').textContent = `${on.length} de ${all.length} casillas revisadas.`;
+}
+function abrir(e?: Event) {
+  e && e.preventDefault();
+  const fd = new FormData(f);
+  const tipo = String(fd.get('tipo')), eq = String(fd.get('eq'));
+  let ts = fd.getAll('t').map(String);
+  if (!ts.length) ts = ['fidelizar'];
+  const tipoTxt = (f.querySelector(`input[name=tipo][value=${tipo}]`)!.nextElementSibling as HTMLElement).textContent;
+  let html = '', n = 0;
+  lista = `Libro de elección · ${tipoTxt}\n`;
+  ts.forEach((k) => {
+    const t = T[k];
+    const its = [...t.b, ...((t as any)[tipo] || []), ...((t as any)[eq] || [])];
+    html += `<tr class="tarea${k === 'fidelizar' ? ' fid' : ''}"><th colspan="2"><a href="${t.g}">${t.n}</a></th></tr>`;
+    lista += `\n${t.n.toUpperCase()}\n`;
+    its.forEach((x) => { n++; html += `<tr><td><label for="c${n}">${esc(x)}</label></td><td class="ck"><input type="checkbox" id="c${n}" aria-label="Revisado"></td></tr>`; lista += `[ ] ${x}\n`; });
+  });
+  body.innerHTML = html;
+  const folio = String(40 + ts.length * 7 + ['tienda', 'comida', 'citas', 'otro'].indexOf(tipo) * 3 + ['solo', 'pocos', 'muchos'].indexOf(eq)).padStart(4, '0');
+  $('#r-folio').textContent = `Folio ${folio}`;
+  $('#r-t').textContent = `Tu hoja: ${ts.length} ${ts.length === 1 ? 'tarea' : 'tareas'}, ${n} casillas · ${tipoTxt}`;
+  res.hidden = false;
+  cuenta();
+  const fid = ts.includes('fidelizar');
+  $('#t-dato').textContent = fid
+    ? 'En tu hoja, el renglón «Fidelizar» pide, antes que nada, cuatro casillas: tarjeta en el celular, sello con un toque, ver quién vuelve y mandar una notificación. Así se ve una herramienta que las cumple:'
+    : 'Tu hoja no incluye «Fidelizar». Es la tarea que hace que el cliente que ya cobraste regrese. Si algún día la agregas, esto es lo que conviene revisar:';
+  trans.hidden = false;
+  if (e) res.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+f.addEventListener('submit', abrir);
+body.addEventListener('change', cuenta);
+$('#r-print').addEventListener('click', () => window.print());
+$('#r-copy').addEventListener('click', async (ev) => {
+  const b = ev.currentTarget as HTMLElement;
+  try { await navigator.clipboard.writeText(lista); b.textContent = 'Copiada'; } catch { b.textContent = 'No se pudo copiar'; }
+  setTimeout(() => (b.textContent = 'Copiar como lista'), 1800);
+});
+</script>

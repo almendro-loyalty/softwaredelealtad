@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Sobre nosotros', path: '/sobre-nosotros/' }];
+---
+<Base
+  title="Sobre nosotros · Caja Abierta"
+  description="Quién hace Caja Abierta, cómo escribimos las guías para elegir software por tarea y cómo hacemos las recomendaciones."
+  path="/sobre-nosotros/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <div class="hoja">
+    <p class="folio" aria-hidden="true">Folio 0001</p>
+    <Migas items={migas} />
+    <h1>Quiénes somos</h1>
+    <article class="prosa">
+      <p>Caja Abierta es un sitio hecho por un equipo editorial que escribe para dueños de negocios pequeños en América Latina: tiendas, cafeterías, salones, talleres y consultorios. Lo hicimos como un libro contable abierto: una página por tarea y, en cada una, lo que conviene revisar antes de firmar un contrato de software.</p>
+      <p class="propiedad"></p>
+      <h2>Qué encuentras aquí</h2>
+      <ul>
+        <li>El <a href="/">libro de elección</a>: una herramienta que arma tu hoja de qué revisar según tu negocio y las tareas que quieres resolver.</li>
+        <li>Guías por tarea: <a href="/software-punto-de-venta/">punto de venta</a>, <a href="/software-de-facturacion-electronica/">facturación electrónica</a>, <a href="/software-de-inventario/">inventario</a>, <a href="/software-de-reservas/">reservas</a> y <a href="/software-de-fidelizacion/">fidelización</a>.</li>
+      </ul>
+      <h2>Cómo escribimos</h2>
+      <ul>
+        <li><b>No inventamos datos.</b> No publicamos precios de terceros, cifras del mercado ni reglas fiscales de un país que no podamos comprobar. Te decimos dónde comprobarlas tú: con tu contador, con la autoridad de tu país o pidiendo cotizaciones por escrito.</li>
+        <li><b>Los números de ejemplo son cuentas</b>, marcadas como ejemplo, para que repitas la operación en tu moneda.</li>
+        <li><b>No nombramos marcas de software en las guías.</b> Hablamos de tareas, criterios y preguntas, no de productos.</li>
+      </ul>
+      <h2>Cómo hacemos las recomendaciones</h2>
+      <p>En el renglón «Fidelizar» recomendamos una herramienta. La nombramos, contamos también lo que no tiene y marcamos el enlace como patrocinado. Las guías y el libro de elección sirven aunque nunca uses lo que recomendamos.</p>
+      <h2>Contacto</h2>
+      <p>¿Ves un error o quieres que agreguemos una tarea al libro? Escríbenos a <a href="mailto:hola@softwaredelealtad.com">hola@softwaredelealtad.com</a>. También puedes leer nuestra <a href="/privacidad/">política de privacidad</a>.</p>
+    </article>
+  </div>
+</Base>

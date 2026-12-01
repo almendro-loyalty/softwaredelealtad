@@ -1,0 +1,11 @@
+---
+import { GUIAS } from '../data/site';
+interface Props { path: string }
+const { path } = Astro.props;
+const items = GUIAS.filter((g) => g.href !== path);
+---
+<nav class="sigue" aria-label="Otros renglones del libro">
+  <h2>Otros renglones del libro</h2>
+  <ul>{items.map((x) => <li><span class="fol">Folio {x.folio}</span> <a href={x.href}>{x.t}</a><span class="sd">{x.d}</span></li>)}</ul>
+  <p><a href="/">Vuelve al libro de elección</a> y arma tu lista completa.</p>
+</nav>

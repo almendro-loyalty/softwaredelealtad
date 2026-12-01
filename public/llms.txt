@@ -1,0 +1,17 @@
+# Caja Abierta
+
+> Guías en español para dueños de negocios pequeños en América Latina que eligen software por tarea: cobrar (punto de venta), facturar (facturación electrónica), inventario, reservas y fidelizar. Cada guía trae qué revisar antes de firmar, preguntas para la demostración y cómo probarlo en una semana. Sin precios de terceros y sin nombrar marcas de software. El libro de elección corre en el navegador y no guarda datos.
+
+## Herramienta
+- [El libro de elección](https://softwaredelealtad.com/): eliges tipo de negocio, quién lo opera y tareas → hoja con casillas de «revisado» por tarea, imprimible.
+
+## Guías
+- [Software punto de venta](https://softwaredelealtad.com/software-punto-de-venta/): corte de caja, formas de pago, sin internet, permisos y costo total.
+- [Software de facturación electrónica](https://softwaredelealtad.com/software-de-facturacion-electronica/): validez ante la autoridad tributaria, notas de crédito, ticket a factura y lo que pide el contador.
+- [Software de inventario](https://softwaredelealtad.com/software-de-inventario/): existencias, mínimos, ajustes con motivo, recetas y sucursales.
+- [Software de reservas](https://softwaredelealtad.com/software-de-reservas/): agenda en línea, recordatorios, cancelaciones y anticipos.
+- [Software de fidelización](https://softwaredelealtad.com/software-de-fidelizacion/): tarjeta en el celular, sello con un toque, quién vuelve y notificaciones; recomendamos la tarjeta de lealtad digital Almendro.
+
+## Otros
+- [Sobre nosotros](https://softwaredelealtad.com/sobre-nosotros/)
+- [Privacidad](https://softwaredelealtad.com/privacidad/)

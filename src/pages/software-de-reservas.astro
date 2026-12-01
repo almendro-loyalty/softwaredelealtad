@@ -1,0 +1,96 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Revisado from '../components/Revisado.astro';
+const pasos = [
+  { name: 'Escribe tus reglas', text: 'Antes de probar nada, anota tus servicios con su duración, tu horario, el tiempo que necesitas entre una cita y otra, y tu regla de cancelación.' },
+  { name: 'Configura la prueba', text: 'Carga esas reglas en el sistema de prueba. Si alguna no se puede configurar, anótala: es una casilla sin revisar.' },
+  { name: 'Agenda como cliente', text: 'Desde tu celular, abre el enlace de reservas como si fueras un cliente y agenda una cita. Cuenta los pasos y fíjate qué datos te pide.' },
+  { name: 'Recibe el recordatorio', text: 'Agenda una cita de prueba para el día siguiente y comprueba que llegue el recordatorio, por qué medio y con qué texto.' },
+  { name: 'Cancela y reprograma', text: 'Desde el lado del cliente, cancela una cita y mueve otra. Revisa que tu agenda se actualice y que tus reglas se respeten.' },
+  { name: 'Revisa la agenda del día', text: 'Abre la agenda desde tu celular en la mañana, como lo harías antes de abrir. Mira si de un vistazo sabes quién viene y a qué hora.' },
+  { name: 'Prueba la salida', text: 'Descarga tu lista de clientes y tu historial de citas en un archivo.' },
+];
+const faq = [
+  { q: '¿Qué hago con los clientes que no llegan?', a: 'Un recordatorio antes de la cita ayuda a que el cliente avise si no puede ir. Algunos negocios piden un anticipo para apartar. Revisa si el sistema permite las dos cosas y decide según tu clientela.' },
+  { q: '¿Mis clientes tienen que descargar una app para reservar?', a: 'No necesariamente. Muchos sistemas funcionan con un enlace que el cliente abre en su navegador. Pregunta cómo agenda el cliente y pruébalo desde tu celular.' },
+  { q: '¿Sirve para un restaurante?', a: 'Sí, si maneja mesas, número de personas y turnos. Las reglas son distintas a las de un salón o consultorio, así que revisa la tabla por negocio.' },
+  { q: '¿Puedo seguir recibiendo citas por mensaje?', a: 'Puedes, pero conviene que todas terminen en la misma agenda. Si apuntas unas en el sistema y otras en una libreta, tarde o temprano se cruzan.' },
+];
+---
+<Guia
+  title="Software de reservas: cómo elegir uno para tu negocio"
+  description="Qué revisar en un software de reservas para negocios pequeños: agenda en línea, recordatorios, cancelaciones, anticipos y agenda por persona."
+  path="/software-de-reservas/"
+  folio="0044"
+  tarea="Reservas"
+  h1="Software de reservas: la agenda que se llena sola"
+  pasosTitulo="Cómo probar un software de reservas"
+  pasos={pasos}
+  faq={faq}
+>
+  <p slot="lead" class="lead">Si tu negocio vive de citas o de mesas, el renglón «Reservas» es tu caja antes de la caja: cada hueco vacío en la agenda es una venta que no pasó. Esta guía te dice qué revisar en un software de reservas para que tus clientes agenden solos y lleguen a tiempo.</p>
+
+  <h2>Qué hace un software de reservas</h2>
+  <p>Un software de reservas publica tu disponibilidad para que el cliente elija día y hora sin llamarte ni escribirte. Guarda la cita en tu agenda, le manda un recordatorio antes y te deja manejar cancelaciones y cambios con tus propias reglas. Los más completos agregan agenda por persona del equipo, anticipos y un historial de cada cliente.</p>
+  <p>Le sirve a cualquier negocio que trabaja con horarios: salones de belleza, barberías, consultorios, talleres, estudios, clases y restaurantes que toman reservas de mesa. Si hoy apuntas citas en una libreta o en los mensajes de tu celular, la ganancia principal es dejar de contestar «¿tienes hora mañana?» a cada rato.</p>
+
+  <h2>Las reglas que tienes que poder configurar</h2>
+  <p>Un sistema de reservas es tan bueno como las reglas que te deja poner. Antes de comparar, confirma que puedes configurar estas:</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Regla</th><th>Ejemplo de uso</th></tr></thead>
+    <tbody>
+      <tr><td>Duración por servicio</td><td>Un corte dura menos que un tinte; una consulta de primera vez dura más que una de seguimiento.</td></tr>
+      <tr><td>Tiempo entre citas</td><td>Minutos para limpiar, preparar o tomar aire entre un cliente y otro.</td></tr>
+      <tr><td>Horario por día y por persona</td><td>Tú abres de lunes a sábado; otra persona del equipo solo por las tardes.</td></tr>
+      <tr><td>Anticipación mínima</td><td>No aceptar citas para dentro de una hora si no te da tiempo de prepararte.</td></tr>
+      <tr><td>Cancelación</td><td>Hasta cuántas horas antes se puede cancelar sin perder el anticipo, si lo pides.</td></tr>
+      <tr><td>Días bloqueados</td><td>Vacaciones, días festivos o eventos privados.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Qué revisar antes de firmar</h2>
+  <Revisado items={[
+    { t: 'Agenda en línea con enlace.', d: 'Que el cliente agende desde su celular sin descargar nada, y que tú puedas poner el enlace en tus redes y en tus mensajes.' },
+    { t: 'Recordatorio automático.', d: 'Cuánto tiempo antes, por qué medio y si puedes cambiar el texto.' },
+    { t: 'Cancelar y reprogramar.', d: 'Que el cliente pueda hacerlo solo, dentro de tus reglas, y que la agenda se libere.' },
+    { t: 'Agenda por persona.', d: 'Si trabajas con equipo, que cada quien tenga su agenda y su horario.' },
+    { t: 'Anticipo para apartar.', d: 'Si lo necesitas, cómo se cobra, a dónde llega el dinero y qué pasa si el cliente cancela.' },
+    { t: 'Vista del día en el celular.', d: 'Quién viene, a qué hora y a qué servicio, de un vistazo.' },
+    { t: 'Historial del cliente.', d: 'Qué servicios se ha hecho y cuándo vino por última vez.' },
+    { t: 'Salida de tus datos.', d: 'Descargar clientes y citas en un archivo común.' },
+  ]} />
+
+  <h2>Qué cambia según tu negocio</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Negocio</th><th>Lo que más pesa</th><th>Pregunta clave</th></tr></thead>
+    <tbody>
+      <tr><td>Salón o barbería</td><td>Varias personas, servicios de distinta duración.</td><td>¿El cliente puede elegir con quién se atiende?</td></tr>
+      <tr><td>Consultorio</td><td>Primera vez y seguimiento, privacidad de los datos.</td><td>¿Quién puede ver el historial del paciente?</td></tr>
+      <tr><td>Restaurante</td><td>Mesas, número de personas, turnos.</td><td>¿Cómo manejo una mesa para ocho en hora de más gente?</td></tr>
+      <tr><td>Taller o servicio técnico</td><td>Citas de recepción y de entrega.</td><td>¿Puedo dar una cita para dejar y otra para recoger?</td></tr>
+      <tr><td>Clases o talleres en grupo</td><td>Cupo por horario.</td><td>¿Se cierra la reserva cuando se llena el cupo?</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Cómo saber si te conviene</h2>
+  <p>Haz esta cuenta con tus propios números. El ejemplo usa números inventados, en tu moneda:</p>
+  <p class="nota-ej">Ejemplo:</p>
+  <p>Si cada cita te deja 200 de margen y en un mes se te quedan 6 huecos por clientes que no llegaron sin avisar, son 6 × 200 = 1,200 que no entraron. Si un sistema con recordatorios te ayuda a recuperar aunque sea una parte de esos huecos, compáralo con lo que cuesta al mes. El número que importa es el tuyo: cuenta durante un mes cuántas citas se te caen hoy.</p>
+
+  <h2>Qué decirle a tus clientes cuando empiezas</h2>
+  <p>Un sistema de reservas nuevo funciona solo si tus clientes lo usan. Los primeros días, cada vez que alguien te escriba para pedir una cita, contéstale con el enlace y una frase corta: «Aquí puedes ver mis horarios y apartar el que te quede mejor». Agenda tú la cita si el cliente lo prefiere, pero en el mismo sistema, nunca en la libreta.</p>
+  <p>Pon el enlace en tu perfil de redes sociales, en la respuesta automática de tus mensajes y en un cartel junto a la caja. Explica también tu regla de cancelación desde el principio, en palabras simples, para que nadie se sorprenda después. Y cuando un cliente agende solo por primera vez, dale las gracias: es la señal de que el cambio está funcionando.</p>
+
+  <h2>Errores comunes</h2>
+  <ul>
+    <li><b>Abrir toda la agenda sin reglas.</b> Si no pones tiempo entre citas, la agenda se llena de forma imposible de cumplir.</li>
+    <li><b>Tener dos agendas.</b> Una en el sistema y otra en la libreta terminan en citas cruzadas.</li>
+    <li><b>Pedir demasiados datos.</b> Cada campo extra en el formulario es un cliente que se cansa y no agenda.</li>
+    <li><b>No avisar del cambio.</b> Pon el enlace en tus redes, en tu estado de mensajes y en el mostrador.</li>
+  </ul>
+
+  <Fragment slot="despues">
+    <h2>Cómo se conecta con las otras tareas</h2>
+    <p>Si cobras anticipos o el servicio en caja, revisa cómo se conecta la agenda con tu <a href="/software-punto-de-venta/">software punto de venta</a>. Si el servicio gasta insumos, piensa en tu <a href="/software-de-inventario/">software de inventario</a>. Y el recordatorio de la cita resuelve que el cliente llegue hoy; que vuelva el próximo mes es el renglón de <a href="/software-de-fidelizacion/">software de fidelización</a>.</p>
+  </Fragment>
+</Guia>

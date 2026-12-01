@@ -1,0 +1,97 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Revisado from '../components/Revisado.astro';
+import Transicion from '../components/Transicion.astro';
+import Almendro from '../components/Almendro.astro';
+const pasos = [
+  { name: 'Decide el premio', text: 'Elige algo que tu cliente quiera y que a ti te cueste poco frente a lo que te deja: un producto, un servicio o un extra. Escríbelo en una frase corta.' },
+  { name: 'Decide cuántas visitas', text: 'Piensa cada cuánto vuelve hoy un cliente frecuente y pon una meta que se pueda alcanzar en unas semanas, no en un año.' },
+  { name: 'Crea la tarjeta de prueba', text: 'Arma la tarjeta en el sistema con tu logo, tu premio y el número de sellos. Mide cuánto tardas.' },
+  { name: 'Guárdala como cliente', text: 'Escanea el código desde tu propio celular y revisa que la tarjeta quede guardada sin descargar ninguna app.' },
+  { name: 'Sella en caja', text: 'Pide a quien cobra que selle la tarjeta de prueba. Cuenta cuánto tarda y si frena la fila.' },
+  { name: 'Manda una notificación', text: 'Escribe un mensaje corto a tu tarjeta de prueba y revisa que llegue y cómo se ve.' },
+  { name: 'Revisa quién vuelve', text: 'Después de unos días con clientes reales, mira el reporte: quién regresó, cuántas veces y quién dejó de venir.' },
+];
+const faq = [
+  { q: '¿Qué es un software de fidelización?', a: 'Es una herramienta para que tus clientes vuelvan: guarda sus visitas o compras, les da un premio cuando llegan a la meta y te deja ver quién regresa y quién dejó de venir.' },
+  { q: '¿Mi cliente tiene que descargar una app?', a: 'Depende del sistema. Hay tarjetas que se guardan en Apple Wallet o Google Wallet sin descargar ninguna app. Pruébalo tú mismo con tu celular antes de elegir.' },
+  { q: '¿Sirve para un negocio pequeño?', a: 'Sí. De hecho, un negocio pequeño suele conocer mejor a sus clientes frecuentes. Una tarjeta simple, con un premio claro, es más fácil de explicar en caja que un programa complicado.' },
+  { q: '¿Y si ya uso una tarjeta de lealtad de papel?', a: 'Puedes empezar con la digital para los clientes nuevos y ofrecer pasar los sellos de la tarjeta de papel a quien la traiga. Así nadie pierde lo que ya juntó.' },
+];
+---
+<Guia
+  title="Software de fidelización: qué revisar para elegir"
+  description="Software de fidelización para negocios pequeños: tarjeta en el celular, sello con un toque, quién vuelve y notificaciones. Lista de qué revisar."
+  path="/software-de-fidelizacion/"
+  folio="0045"
+  tarea="Fidelizar"
+  h1="Software de fidelización: el renglón que hace volver al cliente"
+  pasosTitulo="Cómo probar un software de fidelización"
+  pasos={pasos}
+  faq={faq}
+  sticky
+>
+  <p slot="lead" class="lead">Los otros renglones del libro te ayudan a cobrar, facturar, contar y agendar. Este es distinto: sirve para que el cliente que ya te compró vuelva a comprarte. Aquí tienes qué revisar en un software de fidelización, con un ejemplo de herramienta que cumple las casillas.</p>
+
+  <h2>Qué hace un software de fidelización</h2>
+  <p>Un software de fidelización registra las visitas o las compras de cada cliente y le da un premio cuando llega a una meta. Es la versión digital de la tarjeta de lealtad de papel que se sella en caja, con dos ventajas que el papel no tiene: no se pierde y te deja datos. Sabes quién vuelve, cada cuánto y quién dejó de venir, y puedes mandarle un mensaje para invitarlo a regresar.</p>
+  <p>Para un negocio pequeño, la meta no es tener el programa más completo, sino uno que tu equipo use sin pensar y que tu cliente entienda en una frase: «a la décima visita, la siguiente es gratis».</p>
+
+  <h2>Los tipos de programa que vas a encontrar</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Tipo</th><th>Cómo funciona</th><th>Le queda bien a</th></tr></thead>
+    <tbody>
+      <tr><td>Tarjeta de sellos</td><td>Cada visita o compra suma un sello; al completar la tarjeta, el cliente gana el premio.</td><td>Cafeterías, panaderías, salones, barberías, lavanderías y casi cualquier negocio de visitas frecuentes.</td></tr>
+      <tr><td>Puntos por monto</td><td>Cada compra suma puntos según lo que se gastó; los puntos se cambian por premios.</td><td>Negocios con compras de montos muy distintos entre sí.</td></tr>
+      <tr><td>Membresía</td><td>El cliente paga una cuota y recibe beneficios mientras la mantiene.</td><td>Negocios con clientes muy frecuentes y un beneficio que se usa seguido.</td></tr>
+      <tr><td>Descuento en la siguiente compra</td><td>Al pagar, el cliente recibe un descuento para su próxima visita.</td><td>Negocios que quieren acortar el tiempo entre visitas.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Para la mayoría de los negocios pequeños, la tarjeta de sellos es la más fácil de explicar y de operar: no hay que calcular nada en caja y el cliente ve cuánto le falta. Si tus ventas son de montos muy distintos, los puntos pueden tener más sentido, pero cuestan más de explicar.</p>
+
+  <h2>Qué revisar antes de firmar</h2>
+  <p>Estas son las casillas del renglón «Fidelizar». Marca las que ya revisaste en la prueba.</p>
+  <Revisado items={[
+    { t: 'Vive en el celular del cliente.', d: 'Que la tarjeta se guarde en Apple Wallet o Google Wallet sin descargar ninguna app.' },
+    { t: 'Sellar con un toque.', d: 'Que en caja se registre la visita sin frenar la fila.' },
+    { t: 'Ver quién vuelve.', d: 'Un reporte con quién regresó, cuántas veces y quién dejó de venir.' },
+    { t: 'Notificaciones.', d: 'Que puedas mandar un mensaje cuando quieres que el cliente vuelva.' },
+    { t: 'Tu marca en la tarjeta.', d: 'Tu logo, tus colores y tu premio, para que el cliente la reconozca.' },
+    { t: 'Un premio claro.', d: 'Cuántas visitas y qué gana, dicho en una frase.' },
+    { t: 'Prueba antes de pagar.', d: 'Un periodo para probar con clientes reales y cuánto dura.' },
+    { t: 'Lo que no tiene.', d: 'Pide que te digan qué no hace: puntos, cashback, referidos u otra cosa que tú necesites.' },
+  ]} />
+
+  <Transicion campaign="transicion" titulo="Por qué la tarjeta tiene que vivir en el celular" />
+
+  <h2>Cómo elegir el premio y la meta</h2>
+  <p>El premio es lo que hace que el programa funcione. Tres reglas para elegirlo:</p>
+  <ul>
+    <li><b>Que el cliente lo quiera.</b> Lo más seguro es regalar lo que ya compra: su bebida, su corte, su lavado.</li>
+    <li><b>Que se alcance.</b> Si la meta está muy lejos, el cliente deja de contar. Piensa cada cuánto vuelve hoy un cliente frecuente.</li>
+    <li><b>Que puedas pagarlo.</b> Calcula cuánto te cuesta el premio frente a lo que te dejan las visitas para ganarlo.</li>
+  </ul>
+  <p class="nota-ej">Ejemplo de la cuenta, en tu moneda y con números inventados:</p>
+  <p>Si cada visita te deja 30 de margen y el premio te cuesta 20, una tarjeta de 10 visitas te deja 10 × 30 = 300 de margen antes de regalar 20. El premio es una parte pequeña de lo que el cliente ya te dejó por volver.</p>
+
+  <h2>Cómo presentarlo en caja</h2>
+  <p>El mejor software de fidelización no sirve si nadie lo ofrece. Elige una frase corta y que todo el equipo diga lo mismo al cobrar, por ejemplo: «¿Ya tienes tu tarjeta? Escanea aquí y la guardas en tu celular; a la décima visita te regalamos tu café». Pon el código junto a la caja, a la altura de la mano del cliente, y otro donde espera su pedido.</p>
+  <p>Durante las primeras semanas, revisa cuántas tarjetas nuevas se guardaron cada día y quién del equipo las ofreció. Si un turno casi no suma tarjetas, no es un problema del sistema: falta practicar la frase. Cuando el cliente complete su primera tarjeta, entrégale el premio con calma y felicítalo; es la mejor publicidad del programa para quien está detrás en la fila.</p>
+
+  <h2>Errores comunes</h2>
+  <ul>
+    <li><b>Un programa que nadie explica.</b> Si el equipo no lo ofrece en caja, el cliente no se entera. Pon el código a la vista y una frase que todos digan igual.</li>
+    <li><b>Una meta demasiado larga.</b> El cliente que no ve avance, se olvida.</li>
+    <li><b>No mirar los datos.</b> La ventaja de lo digital es saber quién dejó de venir. Revisa ese reporte y escríbele.</li>
+    <li><b>Mandar mensajes de más.</b> Una notificación con una razón para volver funciona mejor que muchas sin razón.</li>
+  </ul>
+
+  <Fragment slot="despues">
+    <h2>Cómo se conecta con las otras tareas</h2>
+    <p>La fidelización empieza en caja: revisa que sellar no complique tu <a href="/software-punto-de-venta/">software punto de venta</a>. Si trabajas con citas, el recordatorio de tu <a href="/software-de-reservas/">software de reservas</a> hace que el cliente llegue; la tarjeta hace que vuelva. Y si quieres ver el resto de las tareas en una sola hoja, abre <a href="/">el libro de elección</a>.</p>
+  </Fragment>
+
+  <Fragment slot="abajo">
+    <Almendro campaign="transicion" ampliada />
+  </Fragment>
+</Guia>

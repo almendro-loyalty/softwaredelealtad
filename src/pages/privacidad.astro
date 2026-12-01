@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Privacidad', path: '/privacidad/' }];
+---
+<Base
+  title="Privacidad · Caja Abierta"
+  description="Política de privacidad de Caja Abierta: el libro de elección corre en tu navegador y no guarda lo que marcas."
+  path="/privacidad/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <div class="hoja">
+    <p class="folio" aria-hidden="true">Folio 0002</p>
+    <Migas items={migas} />
+    <h1>Política de privacidad</h1>
+    <article class="prosa">
+      <p>Corta y clara. Última actualización: 1 de diciembre de 2026.</p>
+      <h2>El libro de elección no guarda nada</h2>
+      <p>Lo que marcas en el <a href="/">libro de elección</a> y en las casillas de «revisado» de las guías se procesa en tu navegador. No se manda a ningún servidor y no lo guardamos. Cuando cierras la página, se borra.</p>
+      <h2>Qué no hacemos</h2>
+      <ul>
+        <li>No pedimos registro ni correo para usar el sitio.</li>
+        <li>No usamos cookies propias.</li>
+        <li>No vendemos ni compartimos datos personales.</li>
+      </ul>
+      <h2>Datos técnicos</h2>
+      <p>Como cualquier sitio web, el servidor que entrega estas páginas puede registrar datos técnicos de cada visita (dirección IP, navegador, página pedida) para funcionar y protegerse de abusos. Si más adelante sumamos una herramienta de medición de visitas, lo diremos aquí antes de activarla.</p>
+      <h2>Enlaces a otros sitios</h2>
+      <p>Algunas páginas enlazan a otros sitios, como el de la tarjeta de lealtad digital que recomendamos en la guía de <a href="/software-de-fidelizacion/">software de fidelización</a>. Esos sitios tienen su propia política de privacidad.</p>
+      <h2>Contacto</h2>
+      <p>Para cualquier duda sobre privacidad, escríbenos a <a href="mailto:hola@softwaredelealtad.com">hola@softwaredelealtad.com</a>. También puedes leer <a href="/sobre-nosotros/">quiénes somos</a>.</p>
+    </article>
+  </div>
+</Base>

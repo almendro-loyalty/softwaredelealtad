@@ -1,0 +1,100 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Revisado from '../components/Revisado.astro';
+const pasos = [
+  { name: 'Cuenta lo que tienes', text: 'Haz un conteo físico de tus productos, o al menos de los que más vendes y de los más caros. Sin un punto de partida confiable, ningún sistema te va a cuadrar.' },
+  { name: 'Define tus mínimos', text: 'Para cada producto importante, decide con cuántas piezas o unidades tienes que volver a pedir. Anótalo antes de cargar nada.' },
+  { name: 'Carga una muestra', text: 'En la prueba, da de alta veinte productos con su costo, su precio, su mínimo y sus variantes. Mide cuánto tardas.' },
+  { name: 'Vende y mira el descuento', text: 'Registra algunas ventas desde el punto de venta y comprueba que el inventario baje solo.' },
+  { name: 'Registra una entrada', text: 'Da de alta una compra a un proveedor con su costo y revisa que las existencias y el costo se actualicen.' },
+  { name: 'Haz un ajuste', text: 'Simula un faltante: corrige una existencia con un motivo y revisa que quede anotado quién lo hizo y cuándo.' },
+  { name: 'Pide el reporte de reposición', text: 'Revisa si el sistema te dice qué productos están por debajo del mínimo y cuánto pedir.' },
+];
+const faq = [
+  { q: '¿Cada cuánto debo contar mi inventario?', a: 'Depende de tu negocio. Muchos dueños hacen conteos cortos y frecuentes de los productos que más se venden o más se pierden, y un conteo completo de vez en cuando. Lo importante es que cada diferencia quede ajustada con su motivo.' },
+  { q: '¿Necesito código de barras?', a: 'No es obligatorio. Ayuda cuando tienes muchos productos parecidos. Si tus productos no lo traen, pregunta si el sistema puede imprimir etiquetas con código propio.' },
+  { q: '¿Puedo llevar inventario de ingredientes y no solo de productos?', a: 'Algunos sistemas manejan recetas: al vender un plato descuentan sus ingredientes. Si tienes cocina, esta es la casilla que más pesa.' },
+  { q: '¿Una hoja de cálculo no es suficiente?', a: 'Para pocos productos y pocas ventas, puede serlo. La hoja deja de alcanzar cuando las ventas no descuentan solas y el conteo nunca coincide con lo que dice la hoja.' },
+];
+---
+<Guia
+  title="Software de inventario para negocios pequeños"
+  description="Cómo elegir software de inventario para tu negocio: existencias que bajan con cada venta, mínimos, conteos, recetas y sucursales. Lista para revisar."
+  path="/software-de-inventario/"
+  folio="0043"
+  tarea="Inventario"
+  h1="Software de inventario: cómo elegir sin comprar de más"
+  pasosTitulo="Cómo probar un software de inventario"
+  pasos={pasos}
+  faq={faq}
+>
+  <p slot="lead" class="lead">El inventario es el renglón donde el dinero se queda quieto: en el estante, en la bodega o en el refrigerador. Un buen software de inventario te dice qué tienes, qué se acaba y qué no se mueve. Aquí está qué revisar para elegir uno a la medida de tu negocio.</p>
+
+  <h2>Qué hace un software de inventario</h2>
+  <p>Un software de inventario lleva la cuenta de tus existencias: suma lo que entra cuando compras, resta lo que sale cuando vendes y te deja corregir cuando el conteo físico no coincide. Con eso te puede avisar qué está por acabarse, qué producto lleva tiempo sin venderse y cuánto dinero tienes en mercancía.</p>
+  <p>Puede ser un programa aparte o venir dentro de tu punto de venta. Lo importante no es dónde vive, sino que las ventas descuenten solas. Un inventario que tienes que actualizar a mano al final del día deja de estar al día la primera vez que hay prisa.</p>
+
+  <h2>Las tres cuentas que tiene que cuadrar</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Cuenta</th><th>De dónde sale</th><th>Qué revisar</th></tr></thead>
+    <tbody>
+      <tr><td>Entradas</td><td>Compras a proveedores, devoluciones de clientes, producción propia.</td><td>Que registre el costo de cada entrada, no solo la cantidad.</td></tr>
+      <tr><td>Salidas</td><td>Ventas, mermas, consumo interno, traspasos.</td><td>Que cada salida tenga motivo y que las ventas descuenten solas.</td></tr>
+      <tr><td>Conteo físico</td><td>Lo que cuentas con tus manos.</td><td>Que puedas ajustar la diferencia con motivo y que quede registrado quién lo hizo.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Existencia del sistema = existencia inicial + entradas − salidas. Si el conteo físico da otra cosa, la diferencia es un ajuste. Un sistema que no te deja ver esos ajustes juntos te esconde justo la información que necesitas para cuidar tu mercancía.</p>
+
+  <h2>Qué revisar antes de firmar</h2>
+  <Revisado items={[
+    { t: 'Descuento automático por venta.', d: 'Que cada venta del punto de venta baje la existencia sin que nadie lo capture.' },
+    { t: 'Mínimos y alertas.', d: 'Que puedas poner un mínimo por producto y que te avise cuando se alcanza.' },
+    { t: 'Ajustes con motivo.', d: 'Merma, faltante, error de captura, consumo interno; con fecha y nombre de quien ajustó.' },
+    { t: 'Costo de cada entrada.', d: 'Para que sepas cuánto te cuesta lo que vendes y cuál es tu margen real.' },
+    { t: 'Variantes.', d: 'Talla, color o presentación sin crear un producto distinto por cada combinación.' },
+    { t: 'Recetas, si tienes cocina.', d: 'Que vender un plato o una bebida descuente sus ingredientes.' },
+    { t: 'Sucursales y traspasos.', d: 'Existencias por lugar y movimientos entre ellos, si tienes más de un punto.' },
+    { t: 'Importar y exportar.', d: 'Que puedas cargar tus productos desde una hoja de cálculo y descargarlos igual.' },
+  ]} />
+
+  <h2>Qué cambia según tu negocio</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Negocio</th><th>Lo que más pesa</th><th>Pregunta clave</th></tr></thead>
+    <tbody>
+      <tr><td>Tienda de ropa o calzado</td><td>Variantes de talla y color.</td><td>¿Cómo veo cuántas piezas me quedan de una talla?</td></tr>
+      <tr><td>Tienda de barrio o de alimentos</td><td>Muchos productos, códigos de barras, caducidades.</td><td>¿Me avisa de productos por caducar?</td></tr>
+      <tr><td>Restaurante o cafetería</td><td>Ingredientes, recetas y mermas.</td><td>¿Al vender un plato se descuentan sus ingredientes?</td></tr>
+      <tr><td>Salón, taller o consultorio</td><td>Insumos que se gastan en cada servicio.</td><td>¿Puedo descontar insumos por servicio?</td></tr>
+      <tr><td>Venta en línea y en local</td><td>Una sola existencia para dos canales.</td><td>¿Cómo evito vender en línea algo que ya se vendió en el local?</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Cómo poner tus mínimos sin adivinar</h2>
+  <p>El mínimo es la cantidad con la que tienes que volver a pedir para no quedarte sin producto mientras llega el pedido. Una cuenta sencilla:</p>
+  <p><b>Mínimo = lo que vendes en un día × días que tarda tu proveedor en entregar + un margen de seguridad.</b></p>
+  <p class="nota-ej">Ejemplo con números inventados:</p>
+  <p>Si vendes 6 unidades al día de un producto, tu proveedor tarda 4 días y quieres un margen de 2 días, tu mínimo es 6 × 4 + 6 × 2 = 36 unidades. Cuando el sistema marque 36, pides. Revisa el número cada cierto tiempo: si cambian tus ventas o tu proveedor, cambia el mínimo.</p>
+
+  <h2>Cómo leer el reporte de productos sin movimiento</h2>
+  <p>Casi todos los sistemas de inventario pueden mostrarte qué productos no se han vendido en un periodo. Ese reporte vale tanto como el de lo que se acaba, porque te dice dónde está tu dinero detenido. Cuando lo abras, haz tres preguntas por cada producto de la lista:</p>
+  <ul>
+    <li><b>¿Está a la vista?</b> A veces un producto no se vende porque el cliente no lo encuentra. Cámbialo de lugar antes de decidir.</li>
+    <li><b>¿Lo sigo pidiendo?</b> Si el mínimo está mal puesto, el sistema te seguirá pidiendo reponer algo que no sale. Bájalo o quítalo.</li>
+    <li><b>¿Lo puedo mover?</b> Un paquete, una promoción o un regalo para tus clientes frecuentes convierten mercancía quieta en dinero o en una visita más.</li>
+  </ul>
+  <p>Revisa este reporte cada mes, a la misma hora que haces el pedido a tus proveedores. Así las dos decisiones, qué comprar y qué mover, se toman con los mismos números.</p>
+
+  <h2>Errores comunes</h2>
+  <ul>
+    <li><b>Cargar sin contar.</b> Si el inventario inicial está mal, todo lo demás estará mal.</li>
+    <li><b>Ajustar sin motivo.</b> Corregir el número sin decir por qué borra la pista de mermas o faltantes.</li>
+    <li><b>Dar de alta cada variante como producto.</b> Terminas con cientos de productos que no puedes comparar.</li>
+    <li><b>Ignorar lo que no se vende.</b> El reporte de productos sin movimiento te dice dónde está tu dinero quieto.</li>
+    <li><b>Elegir un sistema para tu negocio de dentro de cinco años.</b> Elige para el de hoy, pero pregunta cómo crece si abres otra sucursal.</li>
+  </ul>
+
+  <Fragment slot="despues">
+    <h2>Cómo se conecta con las otras tareas</h2>
+    <p>El inventario depende de que las ventas entren bien, así que primero revisa tu <a href="/software-punto-de-venta/">software punto de venta</a>. Las compras a proveedores llegan con factura: si llevas eso en tu <a href="/software-de-facturacion-electronica/">software de facturación electrónica</a>, pregunta si se conectan. Y cuando ya tienes el producto que tu cliente busca, el siguiente paso es que vuelva por él: <a href="/software-de-fidelizacion/">software de fidelización</a>.</p>
+  </Fragment>
+</Guia>

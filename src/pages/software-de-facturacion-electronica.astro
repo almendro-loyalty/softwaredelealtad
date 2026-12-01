@@ -1,0 +1,99 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Revisado from '../components/Revisado.astro';
+const pasos = [
+  { name: 'Pregunta a tu contador qué necesitas', text: 'Antes de cotizar, pide a tu contador la lista de requisitos de tu país y de tu régimen: qué documentos emites, qué datos llevan y qué tiene que recibir él cada mes.' },
+  { name: 'Confirma la validez', text: 'Pide a cada candidato que te muestre cómo comprueba que sus facturas son válidas ante la autoridad tributaria de tu país, y revisa ese dato en el sitio oficial de la autoridad.' },
+  { name: 'Emite una factura de prueba', text: 'En la prueba, emite una factura a tu propio nombre o al de tu negocio. Revisa que lleguen el archivo y la representación impresa, y que los datos sean correctos.' },
+  { name: 'Corrige una factura', text: 'Haz una nota de crédito o una cancelación de esa factura de prueba. Cuenta los pasos y anota si necesitas ayuda para hacerlo.' },
+  { name: 'Factura desde una venta', text: 'Si usas punto de venta, prueba facturar un ticket sin volver a escribir los productos.' },
+  { name: 'Manda el paquete al contador', text: 'Descarga lo que tu contador pide cada mes y mándaselo. Pregúntale si le sirve tal cual.' },
+  { name: 'Revisa la salida', text: 'Confirma que puedes descargar todas tus facturas emitidas, de golpe, en un archivo comprimido o similar.' },
+];
+const faq = [
+  { q: '¿Cuáles son los requisitos de la factura electrónica en mi país?', a: 'Cambian de país a país y de régimen a régimen, y se actualizan. La fuente correcta es la autoridad tributaria de tu país y tu contador. Esta guía no da requisitos por país para no darte un dato viejo.' },
+  { q: '¿Puedo facturar desde el celular?', a: 'Algunos sistemas lo permiten. Si vas a facturar en el momento, frente al cliente, pruébalo durante la prueba con una factura real a tu propio nombre.' },
+  { q: '¿Qué pasa con mis facturas si me cambio de software?', a: 'Depende del sistema. Antes de firmar, pregunta cómo descargas todas tus facturas emitidas y por cuánto tiempo las puedes consultar después de cancelar.' },
+  { q: '¿Necesito un software si emito pocas facturas al mes?', a: 'Depende de las opciones que tenga tu país. Pregunta a tu contador si existe una forma oficial de emitirlas y compárala con el tiempo que te ahorraría un software.' },
+];
+---
+<Guia
+  title="Software de facturación electrónica: guía para elegir"
+  description="Qué revisar en un software de facturación electrónica para un negocio pequeño: validez, notas de crédito, ticket a factura y lo que pide tu contador."
+  path="/software-de-facturacion-electronica/"
+  folio="0042"
+  tarea="Facturar"
+  h1="Software de facturación electrónica: qué revisar antes de firmar"
+  pasosTitulo="Cómo probar un software de facturación"
+  pasos={pasos}
+  faq={faq}
+>
+  <p slot="lead" class="lead">Facturar es el renglón del libro donde un error cuesta más caro: una factura mal hecha se cancela, se corrige y a veces se explica. Esta guía te dice qué revisar en un software de facturación electrónica sin darte reglas de un país en particular, porque esas las confirma tu contador.</p>
+
+  <h2>Qué hace un software de facturación electrónica</h2>
+  <p>Un software de facturación electrónica genera la factura en el formato digital que pide la autoridad tributaria de tu país, la manda a validar cuando el país lo exige y te entrega dos cosas: el archivo oficial y una versión para leer o imprimir. Además guarda el historial, te deja corregir con notas de crédito o cancelaciones y prepara lo que tu contador necesita.</p>
+  <p>En América Latina cada país tiene sus propias reglas: qué datos lleva una factura, quién la valida, cuánto tiempo hay para cancelarla y qué documentos existen además de la factura. Por eso esta guía no repite requisitos por país. Lo que sí hace es darte la lista de preguntas para que ningún vendedor te convenza de algo que tu contador no aprobó.</p>
+
+  <h2>Antes de cotizar: la reunión de diez minutos con tu contador</h2>
+  <p>La mejor inversión de tiempo en este renglón es una conversación corta con quien lleva tus impuestos. Lleva estas preguntas y anota las respuestas:</p>
+  <ul>
+    <li>¿Qué tipos de documento tengo que emitir? (factura, nota de crédito, comprobante de pago u otros).</li>
+    <li>¿Qué datos de mi cliente necesito para facturar?</li>
+    <li>¿Qué hago con las ventas al público que no piden factura?</li>
+    <li>¿Qué archivo o reporte necesitas que te mande cada mes?</li>
+    <li>¿Hay alguna forma oficial y sin costo de emitir facturas en mi caso? ¿Me conviene?</li>
+  </ul>
+  <p>Con esas respuestas, el renglón «Facturar» del libro deja de ser una duda y se vuelve una lista concreta.</p>
+
+  <h2>Qué revisar antes de firmar</h2>
+  <Revisado items={[
+    { t: 'Validez comprobable.', d: 'Que el proveedor te diga cómo se valida su factura en tu país y que tú lo confirmes en el sitio oficial de la autoridad tributaria.' },
+    { t: 'Todos los documentos que emites.', d: 'Factura, nota de crédito y los demás que te pidió tu contador.' },
+    { t: 'Cancelar y corregir.', d: 'Cuántos pasos lleva y si avisa cuando una cancelación necesita aceptación del cliente, si tu país lo pide.' },
+    { t: 'Ticket a factura.', d: 'Que puedas facturar una venta del punto de venta sin volver a escribirla, o que tu cliente pueda pedir su factura solo.' },
+    { t: 'Catálogo de clientes y productos.', d: 'Que guarde los datos fiscales de tus clientes frecuentes y la clave de cada producto si tu país la pide.' },
+    { t: 'Paquete para el contador.', d: 'Que descargues en un paso lo que tu contador pide cada mes.' },
+    { t: 'Salida y resguardo.', d: 'Dónde quedan tus facturas, cómo las descargas todas y por cuánto tiempo puedes consultarlas.' },
+    { t: 'Costo por factura o por paquete.', d: 'Si cobran por factura emitida, por paquete o por mes, y qué pasa si te pasas.' },
+  ]} />
+
+  <h2>Formas de cobro que vas a encontrar</h2>
+  <p>Los proveedores cobran de maneras distintas. Ninguna es mejor en general; depende de cuántas facturas emites.</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Forma de cobro</th><th>Cómo funciona</th><th>Le conviene a</th></tr></thead>
+    <tbody>
+      <tr><td>Por factura</td><td>Pagas cada documento que emites.</td><td>Quien emite pocas facturas al mes.</td></tr>
+      <tr><td>Por paquete</td><td>Compras un número de facturas por adelantado.</td><td>Quien emite una cantidad parecida cada mes.</td></tr>
+      <tr><td>Mensualidad</td><td>Pagas por mes, a veces con un tope de documentos.</td><td>Quien factura casi todas sus ventas.</td></tr>
+      <tr><td>Incluido en otro sistema</td><td>Viene con el punto de venta o con un sistema administrativo.</td><td>Quien ya usa ese sistema para cobrar.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Para comparar, calcula el costo de un año con tu número real de facturas. Ejemplo para mostrar la cuenta, en tu moneda y sin precios reales: si emites 40 facturas al mes y te cotizan 2 por factura, son 40 × 2 × 12 = 960 al año. Si otra opción cobra 100 al mes sin límite, son 1,200 al año. Con 60 facturas al mes, la primera opción ya sumaría 1,440 y la segunda seguiría en 1,200.</p>
+
+  <h2>Qué cambia según tu negocio</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Negocio</th><th>Lo que más pesa</th></tr></thead>
+    <tbody>
+      <tr><td>Tienda o comercio</td><td>Muchas ventas al público sin datos del cliente y pocas facturas a empresas. Pregunta cómo se reportan las ventas sin factura.</td></tr>
+      <tr><td>Restaurante o cafetería</td><td>El cliente pide la factura después de pagar. Conviene que pueda pedirla solo con los datos del ticket.</td></tr>
+      <tr><td>Servicio con cita</td><td>Anticipos y pagos parciales. Pregunta cómo se factura un anticipo y el pago final.</td></tr>
+      <tr><td>Venta a otras empresas</td><td>Facturas con más datos, pagos a plazos y comprobantes de cada pago. Aquí la conversación con tu contador es obligatoria.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Señales de alerta</h2>
+  <ul>
+    <li><b>Nadie te dice cómo se valida la factura.</b> Si el proveedor no explica cómo cumple con la autoridad tributaria de tu país, no sigas.</li>
+    <li><b>No puedes cancelar en la prueba.</b> Cancelar es parte del trabajo diario. Si en la prueba no se puede, pregunta por qué.</li>
+    <li><b>Tus facturas quedan «adentro».</b> Si no hay forma de descargarlas todas, cambiarte después será lento.</li>
+    <li><b>Te piden tus claves fiscales sin explicar para qué.</b> Pregunta qué hacen con ellas, dónde las guardan y quién tiene acceso. Si dudas, consulta a tu contador antes de entregarlas.</li>
+  </ul>
+
+  <h2>Dónde comprobar lo que te dicen</h2>
+  <p>Lo que un vendedor te diga sobre reglas fiscales confírmalo en dos lugares: el sitio oficial de la autoridad tributaria de tu país y tu contador. Si un proveedor dice estar autorizado o certificado, pregunta dónde se puede consultar esa autorización y búscala tú.</p>
+
+  <Fragment slot="despues">
+    <h2>Cómo se conecta con las otras tareas</h2>
+    <p>La factura nace casi siempre de una venta. Si ya elegiste tu <a href="/software-punto-de-venta/">software punto de venta</a>, revisa si factura desde el ticket. Si compras mercancía, las facturas de tus proveedores alimentan el costo en tu <a href="/software-de-inventario/">software de inventario</a>. Y cuando el cliente ya pagó y facturó, el siguiente renglón es que regrese: <a href="/software-de-fidelizacion/">software de fidelización</a>.</p>
+  </Fragment>
+</Guia>
