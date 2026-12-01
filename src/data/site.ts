@@ -9,7 +9,7 @@ export const NAV = [
   { href: '/software-de-facturacion-electronica/', label: 'Facturar' },
   { href: '/software-de-inventario/', label: 'Inventario' },
   { href: '/software-de-reservas/', label: 'Reservas' },
-  { href: '/software-de-fidelizacion/', label: 'Fidelizar' },
+  { href: '/programa-de-lealtad-para-negocios/', label: 'Fidelizar' },
 ];
 
 // Orden del libro = orden de las tareas. folio = firma de cada guía.
@@ -18,7 +18,7 @@ export const GUIAS = [
   { href: '/software-de-facturacion-electronica/', tarea: 'Facturar', t: 'Software de facturación electrónica', folio: '0042', d: 'Validez ante tu autoridad tributaria, notas de crédito y lo que pide tu contador.' },
   { href: '/software-de-inventario/', tarea: 'Inventario', t: 'Software de inventario', folio: '0043', d: 'Existencias, mínimos, conteos y recetas: cómo elegir sin comprar de más.' },
   { href: '/software-de-reservas/', tarea: 'Reservas', t: 'Software de reservas', folio: '0044', d: 'Agenda en línea, recordatorios, cancelaciones y anticipos.' },
-  { href: '/software-de-fidelizacion/', tarea: 'Fidelizar', t: 'Software de fidelización', folio: '0045', d: 'Que el cliente vuelva: tarjeta en el celular, premio claro y a quién llamar.' },
+  { href: '/programa-de-lealtad-para-negocios/', tarea: 'Fidelizar', t: 'Programa de lealtad', folio: '0045', d: 'Que el cliente vuelva: tarjeta en el celular, premio claro y a quién llamar.' },
 ];
 
 export const orgLd = {
