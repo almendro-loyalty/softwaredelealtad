@@ -31,10 +31,46 @@ const equipos = [
   <section class="hero">
     <p class="folio" aria-hidden="true">Folio 0040</p>
     <div class="hero-in">
-      <div>
+      <div class="h-a">
         <h1>Software para pequeños negocios: elige por tarea, no por moda</h1>
+        <p class="frase">Marca tu tipo de negocio y te armamos la hoja de revisión.</p>
+        <a class="btn lleno btn-heroe" href="#libro">Arma tu hoja</a>
+      </div>
+      <section class="tool h-t" id="libro" aria-labelledby="libro-h">
+        <p class="pasos-l"><span><b>1</b> Marca tu negocio ·</span> <span><b>2</b> Elige tus tareas ·</span> <span><b>3</b> Imprime tu hoja</span></p>
+        <h2 id="libro-h">El libro de elección</h2>
+        <form id="fl" novalidate>
+          <fieldset>
+            <legend>Tu negocio</legend>
+            <div class="ops">{tipos.map((t, i) => <label class="op"><input type="radio" name="tipo" value={t.k} checked={i === 0}><span>{t.n}</span></label>)}</div>
+          </fieldset>
+          <fieldset>
+            <legend>Quién lo opera</legend>
+            <div class="ops">{equipos.map((t, i) => <label class="op"><input type="radio" name="eq" value={t.k} checked={i === 1}><span>{t.n}</span></label>)}</div>
+          </fieldset>
+          <fieldset>
+            <legend>Tareas que quieres resolver</legend>
+            <div class="ops">{tareas.map((t) => <label class="op"><input type="checkbox" name="t" value={t.k} checked><span>{t.n}</span></label>)}</div>
+          </fieldset>
+          <button type="submit" class="btn lleno">Abrir el libro</button>
+        </form>
+        <p class="tool-nota">Marca tu tipo de negocio, cuántas personas lo operan y qué tareas quieres resolver. Te armamos la hoja con lo que conviene revisar en cada una antes de firmar. Corre en tu navegador: no guardamos nada.</p>
+        <div class="libro" id="res" hidden aria-live="polite">
+          <p class="folio" id="r-folio"></p>
+          <p class="libro-t" id="r-t"></p>
+          <table class="led">
+            <thead><tr><th scope="col">Qué revisar</th><th scope="col" class="ck">Revisado</th></tr></thead>
+            <tbody id="r-body"></tbody>
+          </table>
+          <p class="cuenta" id="r-cuenta"></p>
+          <div class="libro-acc no-print">
+            <button type="button" class="btn mini" id="r-print">Imprimir la hoja</button>
+            <button type="button" class="btn mini" id="r-copy">Copiar como lista</button>
+          </div>
+        </div>
+      </section>
+      <div class="h-b">
         <p>Antes de pagar un sistema, anota qué tienes que resolver: cobrar, facturar, llevar inventario, tomar reservas o que tus clientes vuelvan. Este libro te dice qué revisar en cada renglón, sin precios de terceros y sin vender ninguna marca de software.</p>
-        <a class="btn lleno" href="#libro">Abrir el libro</a>
       </div>
       <div class="mini-led">
         <table>
@@ -51,40 +87,7 @@ const equipos = [
     </div>
   </section>
 
-  <section class="tool" id="libro" aria-labelledby="libro-h">
-    <h2 id="libro-h">El libro de elección</h2>
-    <p>Marca tu tipo de negocio, cuántas personas lo operan y qué tareas quieres resolver. Te armamos la hoja con lo que conviene revisar en cada una antes de firmar. Corre en tu navegador: no guardamos nada.</p>
-    <form id="fl" novalidate>
-      <fieldset>
-        <legend>Tu negocio</legend>
-        <div class="ops">{tipos.map((t, i) => <label class="op"><input type="radio" name="tipo" value={t.k} checked={i === 0}><span>{t.n}</span></label>)}</div>
-      </fieldset>
-      <fieldset>
-        <legend>Quién lo opera</legend>
-        <div class="ops">{equipos.map((t, i) => <label class="op"><input type="radio" name="eq" value={t.k} checked={i === 1}><span>{t.n}</span></label>)}</div>
-      </fieldset>
-      <fieldset>
-        <legend>Tareas que quieres resolver</legend>
-        <div class="ops">{tareas.map((t) => <label class="op"><input type="checkbox" name="t" value={t.k} checked><span>{t.n}</span></label>)}</div>
-      </fieldset>
-      <button type="submit" class="btn lleno">Abrir el libro</button>
-    </form>
-    <div class="libro" id="res" hidden aria-live="polite">
-      <p class="folio" id="r-folio"></p>
-      <p class="libro-t" id="r-t"></p>
-      <table class="led">
-        <thead><tr><th scope="col">Qué revisar</th><th scope="col" class="ck">Revisado</th></tr></thead>
-        <tbody id="r-body"></tbody>
-      </table>
-      <p class="cuenta" id="r-cuenta"></p>
-      <div class="libro-acc no-print">
-        <button type="button" class="btn mini" id="r-print">Imprimir la hoja</button>
-        <button type="button" class="btn mini" id="r-copy">Copiar como lista</button>
-      </div>
-    </div>
-  </section>
-
-  <Transicion campaign="libro-de-eleccion" titulo="El renglón «Fidelizar», resuelto en el celular de tu cliente" id="transicion" oculto>
+  <Transicion titulo="El renglón «Fidelizar», resuelto en el celular de tu cliente" id="transicion" oculto>
     <p slot="dato" class="dato" id="t-dato"></p>
   </Transicion>
 
@@ -110,7 +113,7 @@ const equipos = [
     <p>Si quieres empezar por lo que más se usa, abre la guía de <a href="/software-punto-de-venta/">software punto de venta</a>. Si ya cobras bien y tu problema es que el cliente no regresa, ve directo a <a href="/programa-de-lealtad-para-negocios/">programa de lealtad</a>.</p>
   </article>
 
-  <Almendro campaign="home" />
+  <Almendro />
 </Base>
 
 <script>
@@ -182,6 +185,7 @@ function abrir(e?: Event) {
     ? 'En tu hoja, el renglón «Fidelizar» pide, antes que nada, cuatro casillas: tarjeta en el celular, sello con un toque, ver quién vuelve y mandar una notificación. Así se ve una herramienta que las cumple:'
     : 'Tu hoja no incluye «Fidelizar». Es la tarea que hace que el cliente que ya cobraste regrese. Si algún día la agregas, esto es lo que conviene revisar:';
   trans.hidden = false;
+  document.dispatchEvent(new CustomEvent('alm:resultado'));
   if (e) res.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 f.addEventListener('submit', abrir);

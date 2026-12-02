@@ -81,7 +81,20 @@ main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 56px}
 
 /* Portada */
 .hero{position:relative;background:var(--motif);margin:0 calc(-1*clamp(16px,4vw,40px));padding:30px clamp(16px,4vw,40px) 26px;border-bottom:1px solid var(--linea)}
-.hero-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center}
+.hero-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"a m" "b m" "t t";gap:0 30px;align-items:center}
+.h-a{grid-area:a;align-self:end}
+.h-b{grid-area:b;align-self:start;margin-top:18px}
+.hero-in>.mini-led{grid-area:m}
+.h-t{grid-area:t;scroll-margin-top:12px}
+.hero .frase{font:400 20px/1.4 var(--fd);margin:0 0 16px}
+.hero .tool p{background:none;font-size:16px}
+.hero .tool .libro-t{font-size:20px}
+.hero .tool .folio{font-size:13px}
+.hero .pasos-l,.hero .tool-nota{font-size:15px}
+.tool-nota{font-size:15px;margin:14px 0 0}
+.pasos-l{font-size:15px;line-height:1.5;margin:0 0 10px}
+.pasos-l span{white-space:nowrap}
+.pasos-l b{display:inline-block;min-width:20px;text-align:center;background:var(--c1);color:var(--c3);margin-right:3px;padding:0 3px}
 .hero .folio{right:clamp(16px,4vw,40px);top:14px}
 .hero h1{margin:16px 0 12px}
 .hero p{font-size:18px;background:rgba(241,238,220,.82)}
@@ -183,9 +196,16 @@ main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 56px}
   .has-sticky .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;height:52px;align-items:center;justify-content:center;background:var(--c3) var(--motif);color:var(--c1);font:italic 700 17px/1.1 var(--fd);text-decoration:none;border-top:2px solid var(--c1);z-index:5;padding:0 10px;text-align:center}
   .has-sticky .sticky::before{content:'';position:absolute;inset:0;background:rgba(241,238,220,.72);z-index:-1}
   .has-sticky{padding-bottom:52px}
-  .hero-in{grid-template-columns:1fr;gap:18px}
+  .hero-in{grid-template-columns:1fr;grid-template-areas:"a" "t" "b" "m";gap:0}
   .hero{padding-top:22px}
   .hero p{font-size:16px}
+  .hero h1{font-size:30px;margin:10px 0 8px}
+  .hero .frase{font-size:18px;line-height:1.35;margin-bottom:12px}
+  .h-t{margin:18px 0 18px}
+  .h-t h2{font-size:24px;margin-bottom:8px}
+  .h-b{margin-top:0}
+  .tool fieldset{margin-bottom:12px}
+  .hero .pasos-l{font-size:14px}
   .top nav{gap:0 8px;font-size:13px;flex-wrap:nowrap;overflow-x:auto;width:100%;justify-content:space-between;scrollbar-width:none}
   .top nav a{white-space:nowrap}
   .brand{font-size:16px;letter-spacing:.14em}
@@ -204,7 +224,9 @@ main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 56px}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{
-  .top,.pie,.sticky,.migas,.no-print,.alm,.trans,.hero,.sep,.sigue{display:none!important}
+  .top,.pie,.sticky,.migas,.no-print,.alm,.trans,.hero .h-a,.hero .h-b,.hero .mini-led,.hero>.folio,.pasos-l,.tool-nota,.sep,.sigue{display:none!important}
+  .hero{background:none;border:0;padding:0;margin:0}
+  .hero-in{display:block}
   body{background:#fff;font-size:12px}
   .tool{border:0;padding:0}
   .tool form{display:none}
@@ -213,3 +235,8 @@ main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 56px}
 .pasos-g li{padding-left:4px}
 .pasos-g li::marker{font:700 18px var(--fd);color:var(--rojo-t)}
 .nota-ej{font-size:14px;color:var(--rojo-t);margin:0 0 6px}
+
+/* T5 · D2: la barra se esconde al cargar y aparece con el primer resultado o al 50 % del scroll */
+.has-sticky .sticky{transform:translateY(110%);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s}
+.has-sticky .sticky.on{transform:none;opacity:1;visibility:visible;transition:transform .25s ease,opacity .25s ease}
+@media (prefers-reduced-motion:reduce){.has-sticky .sticky,.has-sticky .sticky.on{transition:none!important}}

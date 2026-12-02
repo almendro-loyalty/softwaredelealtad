@@ -1,8 +1,10 @@
 export const SITE = 'https://softwaredelealtad.com';
 export const DOMINIO = 'softwaredelealtad.com';
 export const NOMBRE = 'Caja Abierta';
-export const almendroUrl = (campaign: string) =>
-  `https://merchant.almendroapp.com/business/sign_up?utm_source=softwaredelealtad.com&utm_medium=referral&utm_campaign=${campaign}`;
+// UTM (D7): utm_campaign = <lugar>__<ruta>. lugar: bloque | transicion | barra | guia. ruta: slug de la página («home» para «/»).
+export const ruta = (path: string) => path.replace(/^\/+|\/+$/g, '') || 'home';
+export const almendroUrl = (lugar: 'bloque' | 'transicion' | 'barra' | 'guia', path: string) =>
+  `https://merchant.almendroapp.com/business/sign_up?utm_source=softwaredelealtad.com&utm_medium=referral&utm_campaign=${lugar}__${ruta(path)}`;
 
 export const NAV = [
   { href: '/software-punto-de-venta/', label: 'Cobrar' },
