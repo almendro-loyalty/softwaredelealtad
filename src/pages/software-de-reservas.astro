@@ -1,6 +1,7 @@
 ---
 import Guia from '../layouts/Guia.astro';
 import Revisado from '../components/Revisado.astro';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const pasos = [
   { name: 'Escribe tus reglas', text: 'Antes de probar nada, anota tus servicios con su duración, tu horario, el tiempo que necesitas entre una cita y otra, y tu regla de cancelación.' },
   { name: 'Configura la prueba', text: 'Carga esas reglas en el sistema de prueba. Si alguna no se puede configurar, anótala: es una casilla sin revisar.' },
@@ -93,4 +94,5 @@ const faq = [
     <h2>Cómo se conecta con las otras tareas</h2>
     <p>Si cobras anticipos o el servicio en caja, revisa cómo se conecta la agenda con tu <a href="/software-punto-de-venta/">software punto de venta</a>. Si el servicio gasta insumos, piensa en tu <a href="/software-de-inventario/">software de inventario</a>. Y el recordatorio de la cita resuelve que el cliente llegue hoy; que vuelva el próximo mes es el renglón de <a href="/programa-de-lealtad-para-negocios/">programa de lealtad</a>.</p>
   </Fragment>
+  <BloqueGuia slot="abajo" tema="reservas" ruta="/software-de-reservas/" />
 </Guia>
