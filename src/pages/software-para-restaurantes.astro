@@ -1,0 +1,126 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Transicion from '../components/Transicion.astro';
+import { TAREAS, EJEMPLO, hoja } from '../data/restaurante';
+const ej = hoja(EJEMPLO.tareas);
+const pasos = [
+  { name: 'Marca tus tareas de hoy', text: 'En la hoja de arriba marca solo lo que tienes que resolver este año. Lo demás puede esperar.' },
+  { name: 'Pide una prueba en servicio', text: 'Usa el sistema de prueba en un turno normal, no en una demostración con datos de ejemplo.' },
+  { name: 'Haz una comanda completa', text: 'Abre una mesa, manda platos a cocina, divide la cuenta y cobra con dos formas de pago.' },
+  { name: 'Cierra el día', text: 'Haz el corte de caja y compara el total con lo que cobraste de verdad.' },
+  { name: 'Revisa el inventario', text: 'Vende un plato con receta y mira si descontó sus ingredientes.' },
+  { name: 'Pregunta cómo te vas', text: 'Pide descargar tus productos, recetas, clientes y ventas en un archivo común antes de firmar.' },
+  { name: 'Suma el costo completo', text: 'Mensualidad, equipos, comisiones, usuarios y sucursales extra: el total al año, en tu moneda.' },
+];
+const faq = [
+  { q: '¿Es mejor un sistema que haga todo o uno por tarea?', a: 'Ninguno de los dos caminos es mejor en general. Un sistema que hace todo evita pasar datos de uno a otro; herramientas separadas hacen mejor una sola cosa. Lo que importa es que cada renglón de tu hoja quede revisado.' },
+  { q: '¿La hoja guarda lo que marco?', a: 'No. Se arma en tu navegador con las tareas que marcas. No se envía ni se guarda nada; imprímela o cópiala.' },
+  { q: '¿Sirve para una cafetería o un food truck?', a: 'Sí. Marca las tareas que tienes; si no tienes mesas, el renglón de reservas sobra y el de comandar se reduce a cobrar rápido en caja.' },
+];
+---
+<Guia
+  title="Software para restaurantes: qué revisar por tarea"
+  description="Software para restaurantes por tarea: punto de venta, inventario de cocina, reservas, facturación y que el cliente vuelva. Hoja de qué revisar."
+  path="/software-para-restaurantes/"
+  folio="0046"
+  tarea="Restaurantes"
+  h1="Software para restaurantes: el libro de elección, de la comanda al cierre"
+  pasosTitulo="Qué revisar antes de firmar"
+  pasos={pasos}
+  faq={faq}
+>
+  <p slot="lead" class="lead">El software para restaurantes no se elige por la pantalla más bonita: se elige por las tareas de tu servicio, de la comanda al cierre de caja. Marca las que tienes hoy y te armamos la hoja con los renglones que conviene revisar en cada una.</p>
+
+  <section slot="arriba" class="tool" id="libro" aria-label="Libro de elección para restaurantes">
+    <p class="pasos-l"><span><b>1</b> Marca tus tareas ·</span> <span><b>2</b> Revisa cada renglón ·</span> <span><b>3</b> Imprime o copia</span></p>
+    <form id="fr" novalidate>
+      <fieldset>
+        <legend>Tareas que tiene tu restaurante hoy</legend>
+        <div class="ops">{TAREAS.map((t) => <label class="op"><input type="checkbox" name="t" value={t.k} checked={EJEMPLO.tareas.includes(t.k)}><span>{t.n}</span></label>)}</div>
+      </fieldset>
+    </form>
+    <p class="tool-nota" id="r-ej">Ejemplo ya lleno: una fonda de 12 mesas que quiere resolver tres tareas. Marca o desmarca las tuyas y la hoja cambia sola.</p>
+    <div class="libro" id="res" aria-live="polite">
+      <p class="folio">Folio 0046</p>
+      <p class="libro-t" id="r-t">Tu hoja: {ej.ts.length} tareas, {ej.n} casillas · {EJEMPLO.nombre}</p>
+      <table class="led">
+        <thead><tr><th scope="col">Qué revisar</th><th scope="col" class="ck">Revisado</th></tr></thead>
+        <tbody id="r-body">
+          {ej.ts.map((t) => (
+            <>
+              <tr class={`tarea${t.k === 'fidelizar' ? ' fid' : ''}`}><th colspan="2"><a href={t.g}>{t.n}</a></th></tr>
+              {t.its.map((x) => <tr><td>{x}</td><td class="ck"><input type="checkbox" aria-label="Revisado"></td></tr>)}
+            </>
+          ))}
+        </tbody>
+      </table>
+      <p class="cuenta" id="r-cuenta">0 de {ej.n} casillas revisadas.</p>
+      <div class="libro-acc no-print">
+        <button type="button" class="btn mini" id="r-print">Imprimir la hoja</button>
+        <button type="button" class="btn mini" id="r-copy">Copiar como lista</button>
+      </div>
+    </div>
+    <Transicion titulo="El renglón «Fidelizar», resuelto en el celular de tu cliente" id="transicion" oculto>
+      <p slot="dato" class="dato" id="t-dato"></p>
+    </Transicion>
+  </section>
+
+  <h2>¿Qué software necesita un restaurante?</h2>
+  <p>Un restaurante pequeño necesita resolver cinco tareas, no comprar cinco sistemas: comandar y cobrar, llevar el inventario de cocina, manejar reservas y mesas, facturar, y que el cliente vuelva. Algunos sistemas cubren varias a la vez; otras herramientas hacen una sola cosa bien. Antes de comparar marcas, decide cuáles de esas tareas te quitan el sueño hoy. Una fonda que llena el salón sin reservas no necesita agenda; una cocina que tira insumos cada semana sí necesita inventario.</p>
+
+  <h2>Sistema punto de venta para restaurante: qué revisar</h2>
+  <p>En un restaurante, el punto de venta no solo cobra: manda la orden a cocina, lleva la cuenta de cada mesa y cierra el día. Lo que más pesa es la hora de más trabajo. Prueba que un mesero abra una mesa, mande platos a cocina y divida la cuenta sin pedir ayuda, y que el sistema siga vendiendo si se cae el internet. La guía completa de <a href="/software-punto-de-venta/">software punto de venta</a> tiene el resto de las casillas, del corte de caja a los permisos por usuario.</p>
+
+  <h2>Inventario de cocina: las cuentas que tienen que cuadrar</h2>
+  <p>El inventario de un restaurante no se cuenta en productos, se cuenta en ingredientes. Por eso la casilla clave son las recetas: si vender una hamburguesa no descuenta el pan, la carne y el queso, el sistema te dirá que tienes lo que ya no tienes. Revisa también cómo anota las mermas y si te da el costo de cada plato con el precio de la última compra. Las preguntas para elegir están en la guía de <a href="/software-de-inventario/">software de inventario</a>.</p>
+
+  <h2>Reservas y mesas: la agenda del salón</h2>
+  <p>Si tu salón se llena los fines de semana, las reservas son tu caja antes de la caja: cada mesa que no llega es una venta que no pasó. En un restaurante la agenda se mide en mesas, personas y turnos, no en citas de una hora. Pregunta cómo maneja una mesa grande en hora pico y si manda un recordatorio al cliente. Más reglas en la guía de <a href="/software-de-reservas/">software de reservas</a>.</p>
+
+  <h2>Facturación electrónica en un restaurante</h2>
+  <p>La factura de un restaurante tiene dos trampas: la propina y la mesa que pide factura después de pagar. Revisa que puedas facturar desde el ticket sin volver a escribir la venta, y pregúntale a tu contador cómo debe aparecer la propina. Las reglas cambian por país, así que pide ver una factura emitida y válida ante tu autoridad tributaria antes de firmar; el detalle está en la guía de <a href="/software-de-facturacion-electronica/">software de facturación electrónica</a>.</p>
+
+  <h2>Que el cliente vuelva: el renglón de fidelizar</h2>
+  <p>Las cuatro tareas anteriores cuidan la venta de hoy. Esta cuida la del mes que viene. En un restaurante, el cliente que vuelve cada semana es el que llena el salón los días flojos, y casi ningún sistema de caja te dice quién es. Revisa que la tarjeta viva en el celular del cliente, que se selle en caja sin frenar la fila y que te deje ver quién dejó de venir. Lo que conviene revisar en este renglón está en la guía de <a href="/programa-de-lealtad-para-negocios/">programa de lealtad para negocios</a>.</p>
+</Guia>
+
+<script>
+import { hoja } from '../data/restaurante';
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const f = $('#fr') as HTMLFormElement, body = $('#r-body');
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[c]);
+let lista = '';
+function cuenta() {
+  const all = body.querySelectorAll('input'), on = body.querySelectorAll('input:checked');
+  $('#r-cuenta').textContent = `${on.length} de ${all.length} casillas revisadas.`;
+}
+function armar(tocado: boolean) {
+  const h = hoja(new FormData(f).getAll('t').map(String));
+  let html = '', n = 0;
+  h.ts.forEach((t) => {
+    html += `<tr class="tarea${t.k === 'fidelizar' ? ' fid' : ''}"><th colspan="2"><a href="${t.g}">${t.n}</a></th></tr>`;
+    t.its.forEach((x) => { n++; html += `<tr><td><label for="c${n}">${esc(x)}</label></td><td class="ck"><input type="checkbox" id="c${n}" aria-label="Revisado"></td></tr>`; });
+  });
+  body.innerHTML = html;
+  lista = 'Libro de elección · Restaurante\n\n' + h.texto;
+  $('#r-t').textContent = h.ts.length ? `Tu hoja: ${h.ts.length} ${h.ts.length === 1 ? 'tarea' : 'tareas'}, ${h.n} casillas · Restaurante` : 'Marca al menos una tarea para armar tu hoja.';
+  cuenta();
+  if (tocado) {
+    $('#r-ej').hidden = true;
+    $('#t-dato').textContent = h.fid
+      ? 'En tu hoja, el renglón «Fidelizar» pide, antes que nada, cuatro casillas: tarjeta en el celular, sello con un toque, ver quién vuelve y mandar una notificación. Así se ve una herramienta que las cumple:'
+      : 'Tu hoja no incluye «Fidelizar». Es la tarea que hace que el cliente que ya cobraste regrese. Si algún día la agregas, esto es lo que conviene revisar:';
+    $('#transicion').hidden = false;
+    document.dispatchEvent(new CustomEvent('alm:resultado'));
+  }
+}
+f.addEventListener('change', () => armar(true));
+body.addEventListener('change', cuenta);
+armar(false);
+$('#r-print').addEventListener('click', () => window.print());
+$('#r-copy').addEventListener('click', async (ev) => {
+  const b = ev.currentTarget as HTMLElement;
+  try { await navigator.clipboard.writeText(lista); b.textContent = 'Copiada'; } catch { b.textContent = 'No se pudo copiar'; }
+  setTimeout(() => (b.textContent = 'Copiar como lista'), 1800);
+});
+</script>
